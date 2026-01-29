@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Baseball Fan Game Score Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f7f7f7; padding:20px; }
+    h2 { margin-top:30px; }
+    .section { background:#fff; padding:15px; border-radius:8px; margin-bottom:20px; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+    label { display:block; margin:6px 0; }
+    input[type="number"] { width:70px; margin-left:6px; }
+    .score-box { font-size:20px; font-weight:bold; }
+    .final { background:#e9f5ff; }
+  </style>
+</head>
+<body>
+
+<h1>⚾ Fan Game Score Calculator</h1>
+<p><strong>Starting Score:</strong> 50 points</p>
+
+<div class="section">
+  <h2>⚾ Game Quality & Excitement</h2>
+  <label><input type="checkbox" data-points="10"> +10 Walk-off win</label>
+  <label><input type="checkbox" data-points="7"> +7 Come-from-behind win</label>
+  <label><input type="checkbox" data-points="5"> +5 Game tied in 9th or extras</label>
+  <label><input type="checkbox" data-points="3"> +3 Close game (2 runs or fewer)</label>
+
+  <label>
+    <input type="checkbox" class="multiplier" data-points="2">  
++2 per home run:
+    <input type="number" min="0" value="0" class="qty"> HRs
+  </label>
+
+  <label>
+    <input type="checkbox" class="multiplier" data-points="1">
+    +1 per lead change:
+    <input type="number" min="0" value="0" class="qty">
+  </label>
+
+  <label><input type="checkbox" data-points="-5"> −5 Blowout (8+ run difference)</label>
+  <label><input type="checkbox" data-points="-3"> −3 Boring/uneventful game</label>
+</div>
+
+<div class="section">
+  <h2>🎉 Atmosphere</h2>
+  <label><input type="checkbox" data-points="5"> +5 Sold-out or electric crowd</label>
+  <label><input type="checkbox" data-points="3"> +3 Strong fan energy or chants</label>
+  <label><input type="checkbox" data-points="2"> +2 Great seats</label>
+  <label><input type="checkbox" data-points="-2"> −2 Empty stadium/dead crowd</label>
+  <label><input type="checkbox" data-points="-2"> −2 Surrounded by annoying fans</label>
+  <label><input type="checkbox" data-points="-1"> −1 Outnumbered by visiting fans</label>
+</div>
+
+<div class="section">
+  <h2>🍔 Stadium Experience</h2>
+  <label><input type="checkbox" data-points="2"> +2 Excellent food or new food find</label>
+  <label><input type="checkbox" data-points="2"> +2 Giveaway or promo</label>
+  <label><input type="checkbox" data-points="1"> +1 Smooth entry/parking</label>
+  <label><input type="checkbox" data-points="-3"> −3 Bad weather</label>
+  <label><input type="checkbox" data-points="-2"> −2 Long lines, bad food, poor service</label>
+  <label><input type="checkbox" data-points="-2"> −2 Uncomfortable seat/view</label>
+</div>
+
+<div class="section">
+  <h2>🔥 Memorable Moments</h2>
+  <label><input type="checkbox" data-points="10"> +10 Big milestone</label>
+  <label><input type="checkbox" data-points="5"> +5 Standout play</label>
+  <label><input type="checkbox" data-points="3"> +3 Jumbotron/foul ball/personal moment</label>
+  <label><input type="checkbox" data-points="2"> +2 Seeing an opposing star play</label>
+  <label><input type="checkbox" data-points="-5"> −5 Left early and missed something great</label>
+  <label><input type="checkbox" data-points="-3"> −3 Game dragged (3.5+ hrs)</label>
+</div>
+
+<div class="section">
+  <h2>🎟️ Bonus & Personal</h2>
+  <label><input type="checkbox" data-points="5"> +5 Your team won</label>
+  <label><input type="checkbox" data-points="2"> +2 Great company/special occasion</label>
+
+  <label>
+    <input type="checkbox" class="manual">
+    +1 to +3 Bucket-list stadium or new visit:
+    <input type="number" min="0" max="3" value="0" class="manual-points"> pts
+  </label>
+
+  <label><input type="checkbox" data-points="-3"> −3 Travel/parking ruined the trip</label>
+</div>
+
+<div class="section final">
+  <h2>✅ Final Score</h2>
+  <div class="score-box">Final Fan Game Score: <span id="total">50</span></div>
+</div>
+
+<div class="section">
+  <h2>📊 Scoring Guide</h2>
+  <p>90–100: Unforgettable experience</p>
+  <p>75–89: Very fun game, great memories</p>
+  <p>60–74: Good game, a few flaws</p>
+  <p>45–59: Meh – had its moments</p>
+  <p>&lt;45: Could’ve stayed home</p>
+</div>
+
+<script>
+  const startScore = 50;
+  const totalEl = document.getElementById('total');
+
+  function calculateScore() {
+    let score = startScore;
+
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      if (!cb.checked) return;
+
+      if (cb.classList.contains('multiplier')) {
+        const qty = cb.parentElement.querySelector('.qty');
+        score += parseInt(cb.dataset.points) * parseInt(qty.value || 0);
+      } else if (cb.classList.contains('manual')) {
+        const pts = cb.parentElement.querySelector('.manual-points');
+        score += parseInt(pts.value || 0);
+      } else if (cb.dataset.points) {
+        score += parseInt(cb.dataset.points);
+      }
+    });
+
+    totalEl.textContent = score;
+  }
+
+  document.querySelectorAll('input').forEach(el => {
+    el.addEventListener('change', calculateScore);
+    el.addEventListener('input', calculateScore);
+  });
+</script>
+
+</body>
+</html>
